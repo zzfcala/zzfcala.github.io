@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>zzfcala — Catalogo progetti &amp; widget</title>
+  <title>zzfcala — Officina di widget &amp; esperimenti</title>
   <style>
     :root {
-      --bg: #0c1017;
-      --surface: #141b26;
-      --surface-2: #1b2433;
-      --text: #eef2f7;
-      --muted: #9aa7b8;
-      --border: rgba(255, 255, 255, 0.1);
+      --bg: #0b0f19;
+      --surface: rgba(21, 29, 46, 0.78);
+      --surface-solid: #151d2e;
+      --surface-2: #1e2a42;
+      --text: #f3f6fc;
+      --muted: #a3b2c9;
+      --border: rgba(255, 255, 255, 0.11);
       --accent: #7cc4fa;
-      --accent-soft: rgba(124, 196, 250, 0.14);
-      --radius: 14px;
+      --accent-2: #f7b267;
+      --accent-3: #9ef0c8;
+      --accent-soft: rgba(124, 196, 250, 0.16);
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; }
@@ -22,73 +25,146 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #172235 0%, var(--bg) 58%);
+      background:
+        radial-gradient(900px 520px at 12% -8%, rgba(124, 196, 250, 0.22), transparent 60%),
+        radial-gradient(700px 460px at 90% 4%, rgba(247, 178, 103, 0.14), transparent 62%),
+        var(--bg);
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Stelline leggere in sottofondo */
+    .sky {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 999px;
+      background: #fff;
+      opacity: 0.45;
+      animation: twinkle var(--d, 4s) ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.9); }
+      50% { opacity: 0.85; transform: scale(1.2); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .star { animation: none; opacity: 0.35; }
     }
 
     .wrap {
-      max-width: 1020px;
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 48px 20px 72px;
+      padding: 44px 20px 72px;
     }
 
     header.hero {
-      padding: 28px 0 32px;
-      border-bottom: 1px solid var(--border);
+      padding: 32px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(25, 36, 58, 0.88), rgba(15, 21, 34, 0.75));
+      backdrop-filter: blur(10px);
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
-      align-items: flex-end;
+      gap: 24px;
+      align-items: center;
       justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
     .eyebrow {
-      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin: 0 0 8px;
-      font-weight: 600;
+      color: var(--accent-3);
+      background: rgba(158, 240, 200, 0.1);
+      border: 1px solid rgba(158, 240, 200, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin: 0 0 12px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-3);
     }
 
     h1 {
       margin: 0 0 8px;
-      font-size: clamp(28px, 4vw, 42px);
-      line-height: 1.15;
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .subtitle {
       margin: 0;
       color: var(--muted);
-      max-width: 58ch;
+      max-width: 56ch;
       font-size: 15px;
     }
 
-    .hero-actions a {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: 10px;
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
       text-decoration: none;
       font-size: 14px;
       font-weight: 600;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
-    .hero-actions a:hover {
+    .btn:hover {
+      transform: translateY(-2px);
       border-color: var(--accent);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(124, 196, 250, 0.24), rgba(247, 178, 103, 0.2));
+      border-color: rgba(124, 196, 250, 0.45);
     }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
-      margin: 24px 0;
+      margin: 26px 0 18px;
     }
 
     .filters {
@@ -105,6 +181,12 @@
       padding: 7px 14px;
       font-size: 13px;
       cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.25);
     }
 
     .filter-btn[aria-pressed="true"] {
@@ -114,31 +196,73 @@
       font-weight: 600;
     }
 
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .count {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
     .search {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
+      border-radius: 12px;
+      padding: 9px 13px;
       font-size: 14px;
-      min-width: 220px;
+      min-width: 225px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124, 196, 250, 0.16);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 18px;
     }
 
     .card {
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
     }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(124, 196, 250, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(124, 196, 250, 0.42);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .card:hover::before { opacity: 1; }
 
     .card-top {
       display: flex;
@@ -149,21 +273,24 @@
 
     .badge {
       font-size: 12px;
-      padding: 3px 9px;
+      font-weight: 600;
+      padding: 3px 10px;
       border-radius: 999px;
       background: var(--surface-2);
       color: var(--accent);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(124, 196, 250, 0.25);
     }
 
     .version {
       font-size: 12px;
-      color: var(--muted);
+      color: var(--accent-2);
+      font-variant-numeric: tabular-nums;
     }
 
     .card h2 {
       margin: 0;
       font-size: 19px;
+      letter-spacing: -0.01em;
     }
 
     .card p {
@@ -182,9 +309,9 @@
     .tag {
       font-size: 11px;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.04);
-      padding: 2px 8px;
-      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 8px;
+      border-radius: 7px;
     }
 
     .card-link {
@@ -192,14 +319,35 @@
       text-decoration: none;
       font-size: 14px;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .card-link:hover {
-      text-decoration: underline;
+    .card-link:hover { gap: 8px; }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .empty button {
+      margin-top: 12px;
+      background: var(--accent-soft);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
     }
 
     footer {
-      margin-top: 48px;
+      margin-top: 52px;
       padding-top: 20px;
       border-top: 1px solid var(--border);
       color: var(--muted);
@@ -211,33 +359,44 @@
     }
 
     footer a { color: var(--text); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+
   <div class="wrap">
     <header class="hero">
       <div>
-        <p class="eyebrow">GitHub Pages Hub</p>
-        <h1>Francesco Calabrese — zzfcala</h1>
+        <p class="eyebrow"><span class="dot"></span> GitHub Pages Hub</p>
+        <h1>Francesco Calabrese — <span>zzfcala</span></h1>
         <p class="subtitle">
-          Raccolta ordinata di plugin WordPress, widget HTML, strumenti e altri esperimenti
-          pubblicati su GitHub.
+          Un angolo ordinato (ma non troppo serioso) per plugin WordPress, widget HTML,
+          piccoli strumenti e cose nate di sera su GitHub.
         </p>
       </div>
       <div class="hero-actions">
-        <a href="https://github.com/zzfcala" target="_blank" rel="noopener noreferrer">Profilo GitHub ↗</a>
+        <a class="btn primary" href="https://github.com/zzfcala/starrysky-widget-loader" target="_blank" rel="noopener noreferrer">
+          ✨ StarrySky Loader
+        </a>
+        <a class="btn" href="https://github.com/zzfcala" target="_blank" rel="noopener noreferrer">
+          Profilo GitHub ↗
+        </a>
       </div>
     </header>
 
     <section class="controls" aria-label="Filtri e ricerca">
       <div class="filters" id="filters"></div>
-      <input class="search" id="search" type="search" placeholder="Cerca progetto o tag...">
+      <div class="search-wrap">
+        <span class="count" id="count"></span>
+        <input class="search" id="search" type="search" placeholder="Cerca (premi /)...">
+      </div>
     </section>
 
     <main class="grid" id="grid"></main>
 
     <footer>
-      <span>Catalogo statico ospitato su GitHub Pages.</span>
+      <span>Catalogo statico su GitHub Pages · zero tracker, solo HTML/CSS/JS.</span>
       <a href="https://github.com/zzfcala/starrysky-widget-loader" target="_blank" rel="noopener noreferrer">
         starrysky-widget-loader
       </a>
@@ -245,7 +404,6 @@
   </div>
 
   <script>
-    // Aggiungi qui nuovi progetti, plugin o link esterni man mano che li pubblichi.
     const ITEMS = [
       {
         title: "StarrySky Widget Loader",
@@ -264,6 +422,22 @@
     const filtersEl = document.getElementById("filters");
     const gridEl = document.getElementById("grid");
     const searchEl = document.getElementById("search");
+    const countEl = document.getElementById("count");
+
+    // Genera un cielo stellato leggero
+    const skyEl = document.getElementById("sky");
+    for (let i = 0; i < 36; i++) {
+      const s = document.createElement("span");
+      s.className = "star";
+      const size = (Math.random() * 2.2 + 1).toFixed(1);
+      s.style.width = `${size}px`;
+      s.style.height = `${size}px`;
+      s.style.left = `${(Math.random() * 100).toFixed(1)}%`;
+      s.style.top = `${(Math.random() * 75).toFixed(1)}%`;
+      s.style.setProperty("--d", `${(Math.random() * 4 + 3).toFixed(1)}s`);
+      s.style.animationDelay = `${(Math.random() * 4).toFixed(1)}s`;
+      skyEl.appendChild(s);
+    }
 
     function renderFilters() {
       filtersEl.innerHTML = "";
@@ -292,8 +466,21 @@
         return matchCat && (!q || haystack.includes(q));
       });
 
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "progetto" : "progetti"}`;
+
       if (!filtered.length) {
-        gridEl.innerHTML = '<p class="subtitle">Nessun elemento corrisponde ai filtri selezionati.</p>';
+        gridEl.innerHTML = `
+          <div class="empty">
+            <div>Nessun progetto trovato con questi filtri — forse è ancora in bozza.</div>
+            <button type="button" id="resetFilters">Reset filtri</button>
+          </div>
+        `;
+        document.getElementById("resetFilters")?.addEventListener("click", () => {
+          activeCategory = "Tutti";
+          searchEl.value = "";
+          renderFilters();
+          renderGrid();
+        });
         return;
       }
 
@@ -309,7 +496,22 @@
           <a class="card-link" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.cta || "Apri →")}</a>
         </article>
       `).join("");
+
+      gridEl.querySelectorAll(".card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        });
+      });
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== searchEl) {
+        e.preventDefault();
+        searchEl.focus();
+      }
+    });
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, (m) => ({
